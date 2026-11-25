@@ -72,7 +72,7 @@
 参数：k为键；
 返回：int类型，删除个数。
 
-命令：<font color='yellow'>static QVariant sl_configValue(const QString& key = '', const QVariant& defaultValue = QVariant(), const QVariant& type = -1);</font>
+命令：<font color='yellow'>static QVariant sl_configValue(const QString& key = "", const QVariant& defaultValue = QVariant(), const QVariant& type = -1);</font>
 功能：获取Config.cfg（包括临时设置项）或SQLITECIPHER的某个值；
 参数：key如果为空，则表示返回整个配置；defaultValue为默认值；type为-1表示从File和Sqlite中搜寻（Sqlite优先），0或"File"是File，1或"Sqlite"是Sqlite；
 返回：QVariant类型，配置值。
@@ -98,7 +98,7 @@
 参数：url为URL字符串；mode为解析模式（QUrl::ParsingMode）；parent为父对象；
 返回：QObject*类型，L_URLWrapper对象。
 
-命令：<font color='yellow'>static QObject* sl_textDocument(const QString& text = '', QObject* parent = FrameManager::instance());</font>
+命令：<font color='yellow'>static QObject* sl_textDocument(const QString& text = "", QObject* parent = FrameManager::instance());</font>
 功能：返回一个js可操作的QTextDocument包装类对象（用完需手动释放，如果parent为null则不需要）；
 参数：text为初始文本；parent为父对象；
 返回：QObject*类型，L_TextDocumentWrapper对象。
@@ -123,7 +123,7 @@
 参数：url为URL；parent为父对象；
 返回：QObject*类型，NetworkRequest对象。
 
-命令：<font color='yellow'>static QObject* sl_request(const QString& url, const QString& verb = 'GET', const QByteArray& baPostData = QByteArray(), const QVariantMap& mapHeaders = QVariantMap(), const QVariant& saveFilePath = QVariant(), const QVariantMap& mapParams = QVariantMap());</font>
+命令：<font color='yellow'>static QObject* sl_request(const QString& url, const QString& verb = "GET", const QByteArray& baPostData = QByteArray(), const QVariantMap& mapHeaders = QVariantMap(), const QVariant& saveFilePath = QVariant(), const QVariantMap& mapParams = QVariantMap());</font>
 功能：发送HTTP请求（简单方法）；
 参数：url为地址；verb为请求方法（GET/POST等）；baPostData为POST数据；mapHeaders为头信息；
     saveFilePath为字符串（路径）则保存为文件，为其他类型则保存到内存（QByteArray）；
@@ -135,27 +135,27 @@
 参数：url为文件地址；filepath为保存路径；mapParams同上；
 返回：同上。
 示例：
-    const httpReply = FrameManager.sl_request(url, baVerb, baPostData, mapHeaders);
-    const httpReply = FrameManager.sl_downloadFile(url, filepath);
+    const httpReply = $Frame.sl_request(url, baVerb, baPostData, mapHeaders);
+    const httpReply = $Frame.sl_downloadFile(url, filepath);
     if(httpReply)
         httpReply.sg_finished.connect(function(httpReply) {
             const networkReply = httpReply.networkReply;
-            //FrameManager.sl_objectProperty("属性", networkReply);  //~ ID（m_mapNetworkReply的ID）、Data（保存的QByteArray数据或QFile指针）、SaveType（保存类型）、Code
-            //console.debug(httpReply, FrameManager.sl_objectProperty("Data", httpReply.networkReply), Object.keys(httpReply.networkReply));
+            //$Frame.sl_objectProperty("属性", networkReply);  //~ ID（m_mapNetworkReply的ID）、Data（保存的QByteArray数据或QFile指针）、SaveType（保存类型）、Code
+            //console.debug(httpReply, $Frame.sl_objectProperty("Data", httpReply.networkReply), Object.keys(httpReply.networkReply));
 
-            httpReply.sl_deleteLater(); //FrameManager.sl_deleteLater(httpReply);
+            httpReply.sl_deleteLater(); //$Frame.sl_deleteLater(httpReply);
         });
 
 注意：sl_networkRequest可以实现较复杂的网络请求，sl_request和sl_downloadFile是封装过的简单用法，也可以用继续封装过的且更适合JS的$CommonLibJS.request；
 
 （四）文件（夹）操作
-命令：<font color='yellow'>static QObject* sl_file(const QString& filePath = '', int flags = QIODevice::NotOpen, QObject* parent = FrameManager::instance());</font>
+命令：<font color='yellow'>static QObject* sl_file(const QString& filePath = "", int flags = QIODevice::NotOpen, QObject* parent = FrameManager::instance());</font>
 功能：返回一个js可操作的QFile包装类对象（用完需手动释放，如果parent为null则不需要）；
 参数：filePath为文件路径；flags为打开方式；parent为父对象；
 返回：QObject*类型，L_File对象；
 注意：L_File类封装了QFile的所有相关函数，函数均以sl_开头，名称和功能与原来相同；属性io（L_IODeviceWrapper对象）提供读写功能。
 
-命令：<font color='yellow'>static QObject* sl_dir(const QString& path = '', const QString& nameFilter = QString(), int sort = QDir::SortFlags(QDir::Name | QDir::IgnoreCase), int filter = QDir::AllEntries, QObject* parent = FrameManager::instance());</font>
+命令：<font color='yellow'>static QObject* sl_dir(const QString& path = "", const QString& nameFilter = QString(), int sort = QDir::SortFlags(QDir::Name | QDir::IgnoreCase), int filter = QDir::AllEntries, QObject* parent = FrameManager::instance());</font>
 功能：返回一个js可操作的QDir包装类对象（用完需手动释放，如果parent为null则不需要）；
 参数：path为文件夹路径；nameFilter为名称过滤；sort为排序方式；filter为过滤方式；parent为父对象；
 返回：QObject*类型，L_Dir对象。
@@ -240,12 +240,12 @@
 命令：<font color='yellow'>static QString sl_cleanPath(const QString& path);</font>
 
 4、文件简易操作：
-命令：<font color='yellow'>static QVariant sl_readFile(const QString& filePath, int readType = 0, const QString& codec = 'UTF-8');</font>
+命令：<font color='yellow'>static QVariant sl_readFile(const QString& filePath, int readType = 0, const QString& codec = "UTF-8");</font>
 功能：读文件；
 参数：filePath为路径；readType为0文本读（此时参数codec有效，返回QString），1二进制读（返回QByteArray）；codec为编码；
 返回：QVariant类型（QString或QByteArray）。
 
-命令：<font color='yellow'>static qint64 sl_writeFile(const QVariant& data, const QString& filePath, int writeFlags = 0b0, const QString& codec = 'UTF-8');</font>
+命令：<font color='yellow'>static qint64 sl_writeFile(const QVariant& data, const QString& filePath, int writeFlags = 0b0, const QString& codec = "UTF-8");</font>
 功能：写文件；
 参数：data为写入数据（QByteArray或QString类型）；filePath为路径；writeFlags从右到左：0为文本写（QString，codec有用），1为二进制写；0为WriteOnly，1为Append；codec为编码；
 返回：qint64类型，写入长度（字节数）。
@@ -316,6 +316,12 @@
 功能：同上（重载），支持名称过滤列表；
 参数：同上，nameFilters为名称过滤列表；
 返回：QStringList类型。
+
+命令：<font color='yellow'>static QVariantList sl_dirEntryList(const QString& dirPath, int filters = QDir::NoFilter, int sort = QDir::NoSort);</font>
+命令：<font color='yellow'>static QVariantList sl_dirEntryList(const QString& dirPath, const QStringList& nameFilters, int filters = QDir::NoFilter, int sort = QDir::NoSort);</font>
+功能：同上，返回的信息更多（包括fileName、filePath、absoluteFilePath、canonicalFilePath）；
+参数：同上；
+返回：QVariantList类型。
 
 （五）压缩和解压
 命令：<font color='yellow'>static QByteArray sl_gzipCompress(const QByteArray& postBody, int compressionLevel = Z_DEFAULT_COMPRESSION, int base64Option = -1);</font>
@@ -389,7 +395,7 @@
 参数：strZipFile为zip文件；password为密码；dirPath为目标目录（为空则用zip所在目录）；
 返回：bool类型，是否成功。
 
-（七）编码
+（六）编码
 命令：<font color='yellow'>static QString sl_createUUID();</font>
 功能：创建UUID；
 参数：无；
@@ -414,65 +420,71 @@
 功能：从Base64解码；
 参数：data为Base64数据；options为Base64选项；
 返回：QByteArray类型；
-注意：JS的字符串（UCS2）转Qt的QString/QByteArray时，D800-DFFF的代理对会转换错误。
 
 命令：<font color='yellow'>static QByteArray sl_toUTF8(const QString& str);</font>
-功能：QString转UTF8的QByteArray；
+功能：封装QString的toUtf8，QString转UTF8的QByteArray；
 参数：str为字符串；
 返回：QByteArray类型；
 注意：QML的字符串可以给Qt的QByteArray类型传递，会自动转换为utf8编码（无法转换的字符用3F问号代替）；QByteArray也可以给QML环境传递（类型为ArrayBuffer）。
 
 命令：<font color='yellow'>static QString sl_fromUTF8(const QByteArray& ba);</font>
-功能：UTF8的QByteArray转QString；
+功能：封装QString的fromUtf8，UTF8的QByteArray转QString；
 参数：ba为数据；
 返回：QString类型。
 
 命令：<font color='yellow'>static QByteArray sl_toLocal8Bit(const QString& str);</font>
-功能：QString转本地编码的QByteArray；
+功能：封装QString的toLocal8Bit，QString转本地编码的QByteArray；
 参数：str为字符串；
 返回：QByteArray类型。
 
 命令：<font color='yellow'>static QString sl_fromLocal8Bit(const QByteArray& ba);</font>
-功能：本地编码的QByteArray转QString；
+功能：封装QString的fromLocal8Bit，本地编码的QByteArray转QString；
 参数：ba为数据；
 返回：QString类型。
 
 命令：<font color='yellow'>static QByteArray sl_toLatin1(const QString& str);</font>
-功能：QString转Latin1的QByteArray；
+功能：封装QString的toLatin1，QString转Latin1的QByteArray；
 参数：str为字符串；
 返回：QByteArray类型。
 
 命令：<font color='yellow'>static QString sl_fromLatin1(const QByteArray& ba);</font>
-功能：Latin1的QByteArray转QString；
+功能：封装QString的fromLatin1，Latin1的QByteArray转QString；
 参数：ba为数据；
 返回：QString类型。
 
-命令：<font color='yellow'>static QString sl_toCodec(const QByteArray& ba, const QString& codecName = 'UTF-8');</font>
+命令：<font color='yellow'>static inline int sl_compare(const QString& s1, const QString& s2, int cs = Qt::CaseSensitive) noexcept;</font>
+功能：封装QString的compare；
+命令：<font color='yellow'>static int sl_localeAwareCompare(const QString& s1, const QString& s2);</font>
+功能：封装QString的localeAwareCompare；
+命令：<font color='yellow'>static QString sl_number(double n, const QChar& f = 'g', int prec = 6);</font>
+功能：封装QString的number；
+
+命令：<font color='yellow'>static QString sl_toCodec(const QByteArray& ba, const QString& codecName = "UTF-8");</font>
 功能：字符编码转换：将ba按codecName编码解析，转换为Qt内部Unicode（QString）；
 参数：ba为数据；codecName为编码名（为空用本地编码）；
 返回：QString类型。
 
-命令：<font color='yellow'>static QByteArray sl_fromCodec(const QString& str, const QString& codecName = 'UTF-8');</font>
+命令：<font color='yellow'>static QByteArray sl_fromCodec(const QString& str, const QString& codecName = "UTF-8");</font>
 功能：字符编码转换：将str（Qt内部Unicode）转换为codecName编码的QByteArray；
 参数：str为字符串；codecName为编码名（为空用本地编码）；
 返回：QByteArray类型。
 
-命令：<font color='yellow'>static QByteArray sl_encoding(const QString& str, const QString& codecName = 'UTF-8');</font>（仅Qt6）
+命令：<font color='yellow'>static QByteArray sl_encoding(const QString& str, const QString& codecName = "UTF-8");</font>（仅Qt6）
 功能：Qt6编码转换（QStringEncoder）；
 参数：str为字符串；codecName为编码名；
 返回：QByteArray类型。
 
-命令：<font color='yellow'>static QString sl_decoding(const QByteArray& ba, const QString& codecName = 'UTF-8');</font>（仅Qt6）
+命令：<font color='yellow'>static QString sl_decoding(const QByteArray& ba, const QString& codecName = "UTF-8");</font>（仅Qt6）
 功能：Qt6解码转换（QStringDecoder）；
 参数：ba为数据；codecName为编码名；
 返回：QString类型。
 
 命令：<font color='yellow'>static uint sl_byteCodeAt(const QString& str, int index, int type=-1);</font>
 功能：获取字符串指定位置的字节/字符值；
-参数：str为字符串；index为索引；type为编码类型：1或默认UTF8、2 UCS4、3 UTF16、4 unicode（带digitValue）、8 Latin1、9 Local8Bit；
+参数：str为字符串；index为索引；type为编码类型：1或默认为UTF8、2为UCS4、3为UTF16、4为unicode（带digitValue）、8为Latin1、9为Local8Bit；
 返回：uint类型。
 
-命令：<font color='yellow'>static QByteArray sl_toHex(const QVariant& data, const QChar& separator = ‘\0’);</font>
+命令：<font color='yellow'>static QByteArray sl_toHex(const QVariant& data, const QChar& separator = '\0');</font>
 功能：转16进制；
 参数：data为QString或QByteArray；separator为分隔符；
 返回：QByteArray类型。
@@ -481,50 +493,51 @@
 功能：从16进制还原；
 参数：data为16进制数据；
 返回：QByteArray类型。
+注意：JS的字符串（UCS2）转Qt的QString/QByteArray时，D800-DFFF的代理对会转换错误。
 
 命令：<font color='yellow'>static QString sl_toHtmlEscaped(const QString& str);</font>
-功能：转HTML转义字符（如<转<）；
+功能：转HTML转义字符（如<转&lt;）；
 参数：str为字符串；
 返回：QString类型。
 
+（七） 加解密（AES/RSA/DES/CRC/Hash等）
 命令：<font color='yellow'>static quint16 sl_crc16(const QVariant& data);</font>
 功能：计算CRC16；
-参数：data为QString或QByteArray；
+参数：data为QString（utf8）或QByteArray；
 返回：quint16类型。
 
 命令：<font color='yellow'>static quint32 sl_crc32(const QVariant& data);</font>
 功能：计算CRC32；
-参数：data为QString或QByteArray；
+参数：data为QString（utf8）或QByteArray；
 返回：quint32类型。
 
 命令：<font color='yellow'>static QByteArray sl_algorithmData(const QByteArray& data, int method = QCryptographicHash::Sha256);</font>
-功能：计算哈希（QCryptographicHash）；
+功能：封装QCryptographicHash::hash，计算哈希；
 参数：data为数据；method为哈希算法（QCryptographicHash::Algorithm）；
 返回：QByteArray类型。
 
 命令：<font color='yellow'>static int sl_hashLength(int method = QCryptographicHash::Sha256);</font>
-功能：返回哈希算法结果的字节长度；
+功能：封装QCryptographicHash::hashLength，返回哈希算法结果的字节长度；
 参数：method为哈希算法；
 返回：int类型。
 
-（八）AES / RSA / DES 加解密
 命令：<font color='yellow'>static QByteArray sl_aesEncode(const QByteArray& rawText, const QByteArray& key, int level = QAESEncryption::AES_256, int mode = QAESEncryption::CBC, int padding = QAESEncryption::ISO, const QByteArray& iv = QByteArray(), bool* ok = nullptr);</font>
-功能：AES加密；
+功能：封装QAESEncryption::encode，AES加密；
 参数：rawText为明文；key为密钥；level为AES级别（128/192/256）；mode为模式（CBC/ECB等）；padding为填充方式；iv为初始向量；ok为???（需人工补充）；
 返回：QByteArray类型，密文。
 
 命令：<font color='yellow'>static QByteArray sl_aesDecode(const QByteArray& rawText, const QByteArray& key, int level = QAESEncryption::AES_256, int mode = QAESEncryption::CBC, int padding = QAESEncryption::ISO, const QByteArray& iv = QByteArray(), bool* ok = nullptr);</font>
-功能：AES解密；
+功能：封装QAESEncryption::decode，AES解密；
 参数：同 sl_aesEncode；
 返回：QByteArray类型，明文。
 
 命令：<font color='yellow'>static QByteArray sl_removePadding(const QByteArray& rawText, int padding = QAESEncryption::ISO, bool* ok = nullptr);</font>
-功能：移除填充；
+功能：封装QAESEncryption::RemovePadding，移除填充；
 参数：rawText为数据；padding为填充方式；ok为???；
 返回：QByteArray类型。
 
 命令：<font color='yellow'>static QByteArray sl_generateKey(const QByteArray& password, const QByteArray &salt, int level, int algo = QCryptographicHash::Sha256, int iterations = 10000);</font>
-功能：生成AES密钥（PBKDF）；
+功能：封装QAESEncryption::generateKey，生成AES密钥（PBKDF）；
 参数：password为密码；salt为盐；level为密钥长度（???需人工补充）；algo为哈希算法；iterations为迭代次数；
 返回：QByteArray类型，密钥。
 
@@ -584,16 +597,26 @@
 参数：sign为签名；verifyData为要验证的数据；pubKey为公钥；
 返回：bool类型，是否验证通过。
 
-命令：<font color='yellow'>static QString sl_md5(const QByteArray& data);</font>
-功能：计算MD5；
-参数：data为数据；
-返回：QString类型（16进制字符串）；
-注意：Qt的md5貌似不支持QByteArray（ArrayBuffer），所以用此自定义实现。
+示例：
+let encryptData = $Frame.sl_rsaPubEncrypt('深林孤鹰', pubKey);
+$Frame.sl_rsaPriDecrypt(encryptData, priKey);
+let encryptData = $Frame.sl_rsaPubEncryptEx('深林孤鹰', pubKey);
+$Frame.sl_rsaPriDecryptEx(encryptData, priKey);
+let encryptData = $Frame.sl_rsaPriEncrypt('深林孤鹰', priKey);
+$Frame.sl_rsaPubDecrypt(encryptData, pubKey);
+let encryptData = $Frame.sl_rsaPriEncryptEx('深林孤鹰', priKey);
+$Frame.sl_rsaPubDecryptEx(encryptData, pubKey);
 
-命令：<font color='yellow'>static QString sl_sha256(const QByteArray& data);</font>
-功能：计算SHA256；
-参数：data为数据；
-返回：QString类型。
+命令：<font color='yellow'>static QByteArray sl_md5(const QByteArray& data, int type = 1);</font>
+功能：计算MD5（也可以用sl_algorithmData(data, 1)，注意需要sl_toHex转换可读）；
+参数：data为数据, type：0表示返回字节数组，1表示返回可读的Hex编码；
+返回：QByteArray类型；
+注意：QML的Qt.md5貌似不支持QByteArray（ArrayBuffer），所以结果会出错。
+
+命令：<font color='yellow'>static QByteArray sl_sha256(const QByteArray& data, int type = 1);</font>
+功能：计算SHA256（也可以用sl_algorithmData(data, 4)，注意需要sl_toHex转换可读）；
+参数：data为数据, type：0表示返回字节数组，1表示返回可读的Hex编码；
+返回：QByteArray类型。
 
 命令：<font color='yellow'>static QByteArray sl_desECBEncrypt(const QByteArray& data, const QString& strKey = commonKey());</font>
 功能：DES对称加密（ECB模式）；
@@ -605,15 +628,14 @@
 参数：encryptData为密文；strKey为密钥；
 返回：QByteArray类型，明文。
 
-（九）URL
-命令：<font color='yellow'>static QByteArray sl_urlEncode(const QVariant& data, const QByteArray& exclude = QByteArray(), const QByteArray& include = QByteArray(), const QChar& percent = ‘%’);</font>
-功能：URL编码（Percent-Encoding）；
+（八）URL
+命令：<font color='yellow'>static QByteArray sl_urlEncode(const QVariant& data, const QByteArray& exclude = QByteArray(), const QByteArray& include = QByteArray(), const QChar& percent = '%');</font>
+功能：封装QByteArray::toPercentEncoding，URL编码（Percent-Encoding）；
 参数：data为QString或QByteArray；exclude为不编码字符集；include为额外编码字符集；percent为百分号字符；
-返回：QByteArray类型；
-注意：不能用toLocal8Bit的原因：win下从QByteArray转回QString时会产生乱码。
+返回：QByteArray类型。
 
-命令：<font color='yellow'>static QByteArray sl_urlDecode(const QVariant& data, const QChar& percent = ‘%’);</font>
-功能：URL解码；
+命令：<font color='yellow'>static QByteArray sl_urlDecode(const QVariant& data, const QChar& percent = '%');</font>
+功能：封装QByteArray::fromPercentEncoding，URL解码；
 参数：data为编码数据；percent为百分号字符；
 返回：QByteArray类型。
 
@@ -629,162 +651,166 @@
 返回：QString类型；file:转换失败时原样返回（去掉qrc前缀）。
 
 命令：<font color='yellow'>static QUrl sl_fromUserInput(const QString& userInput);</font>
-功能：转换用户输入的url；
+功能：封装QUrl::fromUserInput，转换用户输入的url；
 参数：userInput为用户输入；
 返回：QUrl类型；空或无效时返回"about:blank"。
 
-（十）TextField / TextArea 文本转换
+（九）TextField / TextArea 文本转换
 命令：<font color='yellow'>static QString sl_toHtml(QQuickTextDocument* td);</font>
-功能：返回文档的HTML格式文本；
+功能：封装td->textDocument()->toHtml，返回文档的HTML格式文本；
 参数：td为QML的TextDocument；
 返回：QString类型。
 
 命令：<font color='yellow'>static QString sl_toRawText(QQuickTextDocument* td);</font>
-功能：返回文档原始文本；
+功能：封装td->textDocument()->toRawText，返回文档原始文本；
 参数：同上；
 返回：QString类型。
 
 命令：<font color='yellow'>static QString sl_toPlainText(QQuickTextDocument* td);</font>
-功能：返回文档纯文本；
+功能：封装td->textDocument()->toPlainText，返回文档纯文本；
 参数：同上；
 返回：QString类型。
 
-命令：<font color='yellow'>static QString sl_toMarkdown(QQuickTextDocument* td, QTextDocument::MarkdownFeatures features = QTextDocument::MarkdownDialectGitHub);</font>
-功能：返回文档Markdown格式文本；
+命令：<font color='yellow'>static QString sl_toMarkdown(QQuickTextDocument* td, int features = QTextDocument::MarkdownDialectGitHub);</font>
+功能：封装td->textDocument()->_toMarkdown，返回文档Markdown格式文本；
 参数：td同上；features为Markdown方言；
 返回：QString类型。
 
 命令：<font color='yellow'>static void sl_setHtml(QQuickTextDocument* td, const QString& html);</font>
-功能：设置文档内容为HTML；
+功能：封装td->textDocument()->setHtml，设置文档内容为HTML；
 参数：td同上；html为HTML文本；
 返回：无。
 
-命令：<font color='yellow'>static void sl_setPlainText(QQuickTextDocument* td, const QString& text = '');</font>
-功能：设置文档内容为纯文本；
+命令：<font color='yellow'>static void sl_setPlainText(QQuickTextDocument* td, const QString& text = "");</font>
+功能：封装td->textDocument()->setPlainText，设置文档内容为纯文本；
 参数：td同上；text为文本；
 返回：无。
 
-命令：<font color='yellow'>static void sl_setMarkdown(QQuickTextDocument* td, const QString& markdown, QTextDocument::MarkdownFeatures features = QTextDocument::MarkdownDialectGitHub);</font>
-功能：设置文档内容为Markdown；
+命令：<font color='yellow'>static void sl_setMarkdown(QQuickTextDocument* td, const QString& markdown, int features = QTextDocument::MarkdownDialectGitHub);</font>
+功能：封装td->textDocument()->setMarkdown，设置文档内容为Markdown；
 参数：td同上；markdown为Markdown文本；
 返回：无。
 
-（十一）QObject 操作
+（十）封装QObject
 命令：<font color='yellow'>static bool sl_setObjectProperty(const QString& name, const QVariant& v = QVariant(), QObject* obj = qApp);</font>
-功能：设置对象动态属性；
+功能：封装obj->setProperty，设置对象动态属性；
 参数：name为属性名；v为值；obj为对象（默认qApp）；
 返回：bool类型，是否成功。
 
 命令：<font color='yellow'>static QVariant sl_objectProperty(const QString& name, QObject* obj = qApp);</font>
-功能：获取对象动态属性；
+功能：封装obj->property，获取对象动态属性；
 参数：name为属性名；obj为对象；
 返回：QVariant类型。
 
 命令：<font color='yellow'>static QStringList sl_objectDynamicPropertyNames(QObject* obj = qApp);</font>
-功能：获取对象所有动态属性名；
+功能：封装obj->dynamicPropertyNames，获取对象所有动态属性名；
 参数：obj为对象；
 返回：QStringList类型。
 
+命令：<font color='yellow'>static QVariantMap sl_objectProperties(QObject* obj = qApp);</font>
+功能：获取对象所有动态属性；
+参数：obj为对象；
+返回：QVariantMap类型。
+
 命令：<font color='yellow'>static void sl_setObjectParent(QObject* obj, QObject* parent = qApp);</font>
-功能：设置对象的父对象；
+功能：封装obj->setParent，设置对象的父对象；
 参数：obj为对象；parent为父对象；
 返回：无。
 
 命令：<font color='yellow'>static QObject* sl_objectParent(QObject* obj);</font>
-功能：获取对象的父对象；
+功能：封装obj->parent，获取对象的父对象；
 参数：obj为对象；
 返回：QObject*类型。
 
 命令：<font color='yellow'>static void sl_setWindowParent(QWindow* win, QWindow* parent = nullptr);</font>
-功能：设置窗口的父窗口；
+功能：封装win->setParent，设置窗口的父窗口；
 参数：win为窗口；parent为父窗口；
 返回：无。
 
 命令：<font color='yellow'>static QWindow* sl_windowParent(const QWindow* win, QWindow::AncestorMode mode = QWindow::ExcludeTransients);</font>
-功能：获取窗口的父窗口；
+功能：封装win->parent，获取窗口的父窗口；
 参数：win为窗口；mode为祖先模式；
 返回：QWindow*类型。
 
 命令：<font color='yellow'>static void sl_deleteLater(QObject* obj);</font>
-功能：延迟删除QObject及派生类对象；
+功能：封装obj->deleteLater，延迟删除QObject及派生类对象；
 参数：obj为对象；
 返回：无；
 注意：QML环境中不能调用Qt对象的deleteLater，所以由C++提供。
 
-命令：<font color='yellow'>static bool sl_disconnectAll(QObject* obj);</font>
-功能：断开对象的所有信号连接；
-参数：obj为对象；
+命令：<font color='yellow'>static bool sl_disconnect(QObject* obj, const QString& member = QString());</font>
+功能：封装obj->disconnect，断开对象的信号连接；
+参数：obj为对象；member为槽函数或信号，如果缺省则断开所有；
 返回：bool类型，是否成功。
 
 命令：<font color='yellow'>static QString sl_objectName(QObject* obj = qApp);</font>
-功能：获取对象名；
+功能：封装obj->objectName，获取对象名；
 参数：obj为对象；
 返回：QString类型。
 
 命令：<font color='yellow'>static void sl_setObjectName(const QString& name, QObject* obj = qApp);</font>
-功能：设置对象名；
+功能：封装obj->setObjectName，设置对象名；
 参数：name为对象名；obj为对象；
 返回：无。
 
 命令：<font color='yellow'>static bool sl_isWidgetType(QObject* obj = qApp);</font>
-功能：检测对象是否Widget类型；
+功能：封装obj->isWidgetType，检测对象是否Widget类型；
 参数：obj为对象；
 返回：bool类型。
 
 命令：<font color='yellow'>static bool sl_isWindowType(QObject* obj = qApp);</font>
-功能：检测对象是否Window类型；
+功能：封装obj->isWindowType，检测对象是否Window类型；
 参数：obj为对象；
 返回：bool类型。
 
 命令：<font color='yellow'>static bool sl_signalsBlocked(QObject* obj = qApp) noexcept;</font>
-功能：检测对象信号是否被阻塞；
+功能：封装obj->signalsBlocked，检测对象信号是否被阻塞；
 参数：obj为对象；
 返回：bool类型。
 
 命令：<font color='yellow'>static bool sl_blockSignals(bool b, QObject* obj = qApp) noexcept;</font>
-功能：阻塞/恢复对象的所有信号；
+功能：封装obj->blockSignals，阻塞/恢复对象的所有信号；
 参数：b为是否阻塞；obj为对象；
 返回：bool类型，???（为之前的阻塞状态）。
 
 命令：<font color='yellow'>static QObject* sl_thread(QObject* obj = qApp);</font>
-功能：获取对象所属线程；
+功能：封装obj->thread，获取对象所属线程；
 参数：obj为对象；
 返回：QObject*类型（QThread）。
 
 命令：<font color='yellow'>static void sl_moveToThread(QObject* thread, QObject* obj = qApp);</font>（Qt6.7前）
 命令：<font color='yellow'>static bool sl_moveToThread(QObject* thread, QObject* obj = qApp);</font>（Qt6.7起）
-功能：将对象移动到指定线程；
+功能：封装obj->moveToThread，将对象移动到指定线程；
 参数：thread为线程对象；obj为对象；
 返回：void/bool类型。
 
 命令：<font color='yellow'>static void sl_dumpObjectTree(QObject* obj = qApp);</font>
-功能：输出对象树（调试用）；
+功能：封装obj->dumpObjectTree，输出对象树（调试用）；
 参数：obj为对象；
 返回：无。
 
 命令：<font color='yellow'>static void sl_dumpObjectInfo(QObject* obj = qApp);</font>
-功能：输出对象信号槽连接信息（调试用）；
+功能：封装obj->dumpObjectInfo，输出对象信号槽连接信息（调试用）；
 参数：obj为对象；
 返回：无。
 
 命令：<font color='yellow'>static bool sl_inherits(const QString& classname, QObject* obj = qApp);</font>
-功能：检测对象是否继承某类；
+功能：封装obj->inherits，检测对象是否继承某类；
 参数：classname为类名；obj为对象；
 返回：bool类型。
 
 命令：<font color='yellow'>static QObject* sl_findChild(QObject* obj, const QString& aName = QString(), int options = Qt::FindChildrenRecursively);</font>
-功能：查找子对象（按名称）；
-参数：obj为对象；aName为对象名（空返回???）；options为查找选项；
+功能：封装obj->findChild，查找子对象（按名称）；
+参数：obj为对象；aName为对象名；options为查找选项；
 返回：QObject*类型；找不到为nullptr。
 
 命令：<font color='yellow'>static QList<QObject*> sl_findChildren(QObject* obj, const QString& aName = QString(), int options = Qt::FindChildrenRecursively);</font>
-功能：查找所有匹配的子对象；
+功能：封装obj->findChildren，查找所有匹配的子对象；
 参数：同上；
-返回：QList<QObject*>类型；
-注意：QList<QObject*>不会被qml改变ownerShip。
+返回：QList<QObject*>类型。
 
 命令：<font color='yellow'>static QObjectList sl_objectChildren(QObject* obj = qApp);</font>
-功能：获取对象的子对象列表；
+功能：封装obj->children，获取对象的子对象列表；
 参数：obj为对象；
 返回：QObjectList类型。
 
@@ -793,405 +819,408 @@
 参数：obj为对象；spaceCount为缩进空格数；
 返回：无。
 
-（十二）QMetaObject 反射
+（十一）封装QMetaObject
 命令：<font color='yellow'>static QString sl_className(QObject* obj = qApp);</font>
-功能：获取对象的类名；
+功能：封装obj->metaObject()->className，获取对象的类名；
 参数：obj为对象；
 返回：QString类型。
 
 命令：<font color='yellow'>static QObject* sl_cast(QObject* obj1, QObject* obj = qApp);</font>
-功能：元对象类型转换；
+功能：封装obj->metaObject()->cast，元对象类型转换；
 参数：obj1为???；obj为对象；
 返回：QObject*类型。
 
 命令：<font color='yellow'>static int sl_methodOffset(QObject* obj = qApp);</font>
-功能：获取本类方法的起始索引；
+功能：封装obj->metaObject()->methodOffset，获取本类方法的起始索引；
 参数：obj为对象；
 返回：int类型。
 
 命令：<font color='yellow'>static int sl_enumeratorOffset(QObject* obj = qApp);</font>
-功能：获取本类枚举的起始索引；
+功能：封装obj->metaObject()->enumeratorOffset，获取本类枚举的起始索引；
 参数：同上；
 返回：int类型。
 
 命令：<font color='yellow'>static int sl_propertyOffset(QObject* obj = qApp);</font>
-功能：获取本类属性的起始索引；
+功能：封装obj->metaObject()->propertyOffset，获取本类属性的起始索引；
 参数：同上；
 返回：int类型。
 
 命令：<font color='yellow'>static int sl_classInfoOffset(QObject* obj = qApp);</font>
-功能：获取本类ClassInfo的起始索引；
+功能：封装obj->metaObject()->classInfoOffset，获取本类ClassInfo的起始索引；
 参数：同上；
 返回：int类型。
 
 命令：<font color='yellow'>static int sl_constructorCount(QObject* obj = qApp);</font>
-功能：获取构造器数量；
+功能：封装obj->metaObject()->constructorCount，获取构造器数量；
 参数：同上；
 返回：int类型。
 
 命令：<font color='yellow'>static int sl_methodCount(QObject* obj = qApp);</font>
-功能：获取方法数量（含父类）；
+功能：封装obj->metaObject()->methodCount，获取方法数量（含父类）；
 参数：同上；
 返回：int类型。
 
 命令：<font color='yellow'>static int sl_enumeratorCount(QObject* obj = qApp);</font>
-功能：获取枚举数量；
+功能：封装obj->metaObject()->enumeratorCount，获取枚举数量；
 参数：同上；
 返回：int类型。
 
 命令：<font color='yellow'>static int sl_propertyCount(QObject* obj = qApp);</font>
-功能：获取属性数量；
+功能：封装obj->metaObject()->propertyCount，获取属性数量；
 参数：同上；
 返回：int类型。
 
 命令：<font color='yellow'>static int sl_classInfoCount(QObject* obj = qApp);</font>
-功能：获取ClassInfo数量；
+功能：封装obj->metaObject()->classInfoCount，获取ClassInfo数量；
 参数：同上；
 返回：int类型。
 
 命令：<font color='yellow'>static int sl_indexOfConstructor(const QString& constructor, QObject* obj = qApp);</font>
-功能：获取构造器的索引；
+功能：封装obj->metaObject()->indexOfConstructor，获取构造器的索引；
 参数：constructor为构造器签名；obj为对象；
 返回：int类型，索引；不存在返回-1。
 
 命令：<font color='yellow'>static int sl_indexOfMethod(const QString& method, QObject* obj = qApp);</font>
-功能：获取方法的索引；
+功能：封装obj->metaObject()->indexOfMethod，获取方法的索引；
 参数：method为方法签名；
 返回：int类型，索引；不存在返回-1。
 
 命令：<font color='yellow'>static int sl_indexOfSignal(const QString& signal, QObject* obj = qApp);</font>
-功能：获取信号的索引；
+功能：封装obj->metaObject()->indexOfSignal，获取信号的索引；
 参数：signal为信号签名；
 返回：int类型，索引。
 
 命令：<font color='yellow'>static int sl_indexOfSlot(const QString& slot, QObject* obj = qApp);</font>
-功能：获取槽的索引；
+功能：封装obj->metaObject()->indexOfSlot，获取槽的索引；
 参数：slot为槽签名；
 返回：int类型，索引。
 
 命令：<font color='yellow'>static int sl_indexOfEnumerator(const QString& name, QObject* obj = qApp);</font>
-功能：获取枚举的索引；
+功能：封装obj->metaObject()->indexOfEnumerator，获取枚举的索引；
 参数：name为枚举名；
 返回：int类型，索引。
 
 命令：<font color='yellow'>static int sl_indexOfProperty(const QString& name, QObject* obj = qApp);</font>
-功能：获取属性的索引；
+功能：封装obj->metaObject()->indexOfProperty，获取属性的索引；
 参数：name为属性名；
 返回：int类型，索引。
 
 命令：<font color='yellow'>static int sl_indexOfClassInfo(const QString& name, QObject* obj = qApp);</font>
-功能：获取ClassInfo的索引；
+功能：封装obj->metaObject()->indexOfClassInfo，获取ClassInfo的索引；
 参数：name为名称；
 返回：int类型，索引。
 
 命令：<font color='yellow'>static bool sl_checkConnectArgs(const QString& signal, const QString& method);</font>
-功能：检测信号和方法的参数是否匹配（能否connect）；
+功能：封装obj->metaObject()->checkConnectArgs，检测信号和方法的参数是否匹配（能否connect）；
 参数：signal为信号签名；method为方法签名；
 返回：bool类型。
 
 命令：<font color='yellow'>static QByteArray sl_normalizedSignature(const QString& method);</font>
-功能：获取规范化后的函数签名；
+功能：封装obj->metaObject()->normalizedSignature，获取规范化后的函数签名；
 参数：method为签名；
 返回：QByteArray类型。
 
 命令：<font color='yellow'>static QByteArray sl_normalizedType(const QString& type);</font>
-功能：获取规范化后的类型名；
+功能：封装obj->metaObject()->normalizedType，获取规范化后的类型名；
 参数：type为类型名；
 返回：QByteArray类型。
 
 命令：<font color='yellow'>static bool sl_disconnect(QObject* sender, int signal_index, QObject* receiver, int method_index);</font>
-功能：按索引断开信号连接；
+功能：封装obj->metaObject()->disconnect，按索引断开信号连接；
 参数：sender为发送者；signal_index为信号索引；receiver为接收者；method_index为方法索引；
 返回：bool类型，是否成功。
 
 命令：<font color='yellow'>static bool sl_disconnectOne(QObject* sender, int signal_index, QObject* receiver, int method_index);</font>
-功能：按索引断开一个信号连接；
+功能：封装obj->metaObject()->disconnectOne，按索引断开一个信号连接；
 参数：同上；
 返回：bool类型。
 
 命令：<font color='yellow'>static void sl_connectSlotsByName(QObject* o);</font>
-功能：按名称自动连接槽；
+功能：封装obj->metaObject()->connectSlotsByName，按名称自动连接槽；
 参数：o为对象；
 返回：无。
 
-（十三）QVariant
+（十二）封装QVariant
 命令：<font color='yellow'>static int sl_type(const QVariant& v);</font>
-功能：获取QVariant存储类型；
+功能：封装v.type，获取QVariant存储类型；
 参数：v为QVariant；
 返回：int类型（Qt5为QVariant::Type，Qt6为typeId）。
 
 命令：<font color='yellow'>static int sl_userType(const QVariant& v);</font>
-功能：获取QVariant的自定义类型ID；
+功能：封装v.userType，获取QVariant的自定义类型ID；
 参数：同上；
 返回：int类型。
 
 命令：<font color='yellow'>static QString sl_typeName(const QVariant& v);</font>
-功能：获取QVariant类型名；
+功能：封装v.typeName，获取QVariant类型名；
 参数：同上；
 返回：QString类型。
 
 命令：<font color='yellow'>static bool sl_canConvert(const QVariant& v, int targetTypeId);</font>
-功能：检测QVariant能否转换到目标类型；
+功能：封装v.canConvert，检测QVariant能否转换到目标类型；
 参数：v为QVariant；targetTypeId为目标类型ID；
 返回：bool类型。
 
 命令：<font color='yellow'>static inline bool sl_isValid(const QVariant& v);</font>
-功能：检测QVariant是否有效；
+功能：封装v.isValid，检测QVariant是否有效；
 参数：同上；
 返回：bool类型。
 
 命令：<font color='yellow'>static bool sl_isNull(const QVariant& v);</font>
-功能：检测QVariant是否为null；
+功能：封装v.isNull，检测QVariant是否为null；
 参数：同上；
 返回：bool类型。
 
 命令：<font color='yellow'>static inline bool sl_isDetached(const QVariant& v);</font>
-功能：检测QVariant是否分离（独立数据）；
+功能：封装v.isDetached，检测QVariant是否分离（独立数据）；
 参数：同上；
 返回：bool类型。
 
 命令：<font color='yellow'>static QString sl_typeToName(int typeId);</font>
-功能：类型ID转类型名；
+功能：封装v.typeToName，类型ID转类型名；
 参数：typeId为类型ID；
 返回：QString类型。
 
 命令：<font color='yellow'>static int sl_nameToType(const QString& name);</font>
-功能：类型名转类型ID；
+功能：封装v.nameToType，类型名转类型ID；
 参数：name为类型名；
 返回：int类型。
 
-（十四）线程
+（十三）封装线程
 命令：<font color='yellow'>static qint64 sl_currentThreadID();</font>
-功能：获取当前线程ID；
+功能：封装QThread::currentThreadId，获取当前线程ID；
 参数：无；
 返回：qint64类型。
 
 命令：<font color='yellow'>static QObject* sl_currentThread();</font>
-功能：获取当前线程对象；
+功能：封装QThread::currentThread，获取当前线程对象；
 参数：无；
 返回：QObject*类型（QThread）。
 
 命令：<font color='yellow'>static QObject* sl_threadPool();</font>
-功能：返回应用全局线程池（QThreadPool）；
+功能：封装QThreadPool::globalInstance，返回应用全局线程池；
 参数：无；
 返回：QObject*类型；
-示例：FrameManager.sl_threadPool().maxThreadCount = 1
+示例：$Frame.sl_threadPool().maxThreadCount = 1;
 
 命令：<font color='yellow'>static void sl_initJSEngineEnv(QJSEngine* pJSEngine = nullptr);</font>
-功能：初始化QJSEngine环境（注入全局对象；其他插件导入JS时可能需要用到）；
-参数：pJSEngine为JS引擎（null用默认）；
-返回：无。
+功能：初始化QJSEngine环境（注入全局对象）；
+参数：pJSEngine为JS引擎（缺省为QML引擎QMLApplicationEngine）；
+返回：无；
+注意：开发插件导入JS时可能需要用到，QML中不需要主动使用。
 
 命令：<font color='yellow'>static QJSValue sl_runJSEngine(const QString& code, const QVariant& params, int type = -1, QJSEngine* pJSEngine = nullptr);</font>
 功能：用QJSEngine运行JS代码；
-参数：code为js代码或位置；params为如果使用importModule且运行的js使用export default function时调用该function的参数；type为code类型（-1自动判断；0用importModule导入code路径的mjs文件；1运行code路径的js文件；2直接运行code代码）；pJSEngine为引擎；
-返回：QJSValue类型，运行结果。
+参数：code为js代码或位置；params为如果使用importModule且运行的js使用export default function时调用该function的参数；type为code类型（-1根据后缀自动判断；0用importModule导入code路径的mjs文件；1运行code路径的js文件；2直接运行code代码）；pJSEngine为引擎（缺省为QML引擎QMLApplicationEngine）；
+返回：QJSValue类型，运行结果；
+注意：如果type为0，且最后是export default function时，此函数会被调用（实参为params）；
+  QML中不需要主动使用（线程函数中调用）。
 
 命令：<font color='yellow'>static QObject* sl_createServiceThread(const QString& code, const QJSValue& params = QJSValue(), int type = -1);</font>
-功能：创建一个服务线程（线程会exec事件循环，区别于一次性Task），会注入一个timer的Timer对象来定时；
+功能：创建一个服务线程（线程会exec事件循环，区别于一次性Task），会注入一个timer（QTimer对象）的属性来提供定时功能；
 参数：code、params、type见sl_runJSEngine()；
-返回：QObject*类型（ServiceThread）；
-示例：var thread = FrameManager.sl_createServiceThread('let n = 0; timer.timeout.connect(function(){console.info(++n);});timer.interval=1000;timer.start();'); thread.quit();
+返回：QObject*类型（ServiceThread对象）；
+示例：let thread = $Frame.sl_createServiceThread('let n = 0; timer.timeout.connect(function(){console.info(++n);});timer.interval=1000;timer.start();'); ...; thread.quit();
 
-命令：<font color='yellow'>int sl_insertScriptTask(const QString& code, const QJSValue& params = QJSValue(), int type = -1, QJSValue cb = QJSValue());</font>
+命令：<font color='yellow'>static int sl_insertScriptTask(const QString& code, const QJSValue& params = QJSValue(), int type = -1, QJSValue cb = QJSValue());</font>
 功能：使用自定义线程池创建一个任务（一次性任务，会返回数据结果）；
-参数：code、params、type见sl_runJSEngine()；cb为回调函数（参数为运行结果，如果使用importModule且js使用export default function，参数为该function的返回值）；
+参数：code、params、type见sl_runJSEngine()；cb为回调函数（参数为：1、如果使用 importModule 且运行的js使用 export default function 时，参数为调用这个function后的返回值；如果 export default 不是funciton，则为 export default 的值；2、code为代码或JS文件，则是运行结果；）；
 返回：int类型，taskID。
 
-命令：<font color='yellow'>QVariant sl_getScriptTask(int taskID, int flags = 0b11);</font>
+命令：<font color='yellow'>static QVariant sl_getScriptTask(int taskID, int flags = 0b11);</font>
 功能：返回ScriptTask的QVariantMap（含Code、Params、Type、Callback、Result、Error（运行错误为1，强制停止为2）、ID、Running（正在运行的线程对象，排队时为nullptr））；
-参数：taskID为任务ID；flags为???（需人工补充）；
+参数：taskID为任务ID；flags从右到左：从等待队列中搜索、从正在运行的线程中搜索；
 返回：QVariant类型；
 注意：ScriptTask有排队、运行、结束3个状态，且属性不会随状态自动更新（值传递）。
 
-命令：<font color='yellow'>int sl_cancelScriptTask(int taskID = -1, int flags = 0b11);</font>
+命令：<font color='yellow'>static int sl_cancelScriptTask(int taskID = -1, int flags = 0b11);</font>
 功能：停止Task；
-参数：taskID为任务ID（-1为???）；flags同上；
-返回：int类型，???（需人工补充）。
+参数：taskID为任务ID（-1为停止全部）；flags同上；
+返回：int类型，3为停止全部成功，1表示在等待队列中停止成功，2表示在正在运行队列中停止成功，-1为错误。
 
-命令：<font color='yellow'>void sl_setThreadMaxCount(int maxCount);</font>
-功能：设置线程池最大线程数；
+命令：<font color='yellow'>static void sl_setThreadMaxCount(int maxCount);</font>
+功能：设置自定义线程池最大线程数（默认为QThreadPool::globalInstance()->maxThreadCount()）；
 参数：maxCount为最大数；
 返回：无。
 
-命令：<font color='yellow'>QObject* sl_concurrentScript(const QString& code, const QJSValue& params = QJSValue(), QJSValue cb = QJSValue(), int type = -1);</font>
-功能：使用QtConcurrent运行JS脚本（方便，但不能强制停止线程）；
+示例：
+    //$Frame.sl_setThreadMaxCount(2);
+    let taskID = $Frame.sl_insertScriptTask('console.warn(0)', 0, 2, function(e){console.warn(999, e)});
+    或：
+    let taskID = $Frame.sl_insertScriptTask('D:/f/_Projects/Pets/Qt_Pets/_SRC/QML/MakerFrame/_Test/test多线程/2.mjs', 666, -1, function(e){console.warn('e', e);console.warn(999, e.$$toJson())});
+    let taskParam = $Frame.sl_getScriptTask(taskID);
+    //console.warn('taskParam', taskParam, taskParam.$$toJson());
+    console.warn(taskParam.Running.sl_isFinished(), taskParam.Running.sl_isRunning());
+    $Frame.sl_cancelScriptTask(taskID);
+    //taskParam.Running.sl_terminate();
+    //taskParam.Running.sl_isFinished();
+    //taskParam.Running.sl_isRunning();
+    //taskParam.Running.sl_wait(3000);
+
+命令：<font color='yellow'>static QObject* sl_concurrentScript(const QString& code, const QJSValue& params = QJSValue(), QJSValue cb = QJSValue(), int type = -1);</font>
+功能：使用QtConcurrent运行JS脚本；
 参数：同sl_runJSEngine；cb为回调；
-返回：QObject*类型，???（需人工补充）。
+返回：QObject*类型，QFutureWatcher<QVariant>对象，运行时用来控制，运行结束后会自动删除；
+注意：另一种线程运行脚本的方式，方便但不能强制停止线程。
 
-命令：<font color='yellow'>void sl_concurrentRun(QJSValue fn, QJSValue fnCallback);</font>
-功能：测试用（已失败，一个JS引擎不能在多个线程中使用）；
-参数：fn为函数；fnCallback为回调；
-返回：无。
-
-命令：<font color='yellow'>void sl_concurrentRun1(const QString& code);</font>
-功能：测试用（已失败）；
-参数：code为代码；
-返回：无。
-
-命令：<font color='yellow'>void sl_concurrentRun2(const QString& code);</font>
-功能：测试用（已失败）；
-参数：code为代码；
-返回：无；
-注意：QJSValue和线程有关，绑定了上下文环境，不能跨线程使用（可转QVariant但函数不能用）；FrameManager等也不能跨线程使用。
-
-（十五）qrc、rcc资源
+（十四）qrc、rcc资源
 命令：<font color='yellow'>static QVariantMap sl_registeredResources();</font>
-功能：获取已注册的资源列表；
+功能：获取已注册的资源键值对（key为文件路径，value为挂载的资源根路径数组）；
 参数：无；
 返回：QVariantMap类型。
 
 命令：<font color='yellow'>static int sl_registerResource(const QString& rccFilename, const QString& resourceRoot = QString());</font>
 功能：注册rcc资源文件；
-参数：rccFilename为rcc文件路径；resourceRoot默认""，有值必须"/"开头；
-返回：int类型，???（同Qt的返回值）；
-注意：有resourceRoot时，会将资源挂载到两个根下：qrc的Prefix定义的根和resourceRoot+Prefix组合的根；rcc里可以包含rcc，可以嵌套挂载。
+参数：rccFilename为rcc文件路径；resourceRoot默认为""（根目录），如果有值则必须"/"开头；
+返回：int类型，0为已经注册过，1为注册成功，-1为出错。
 
 命令：<font color='yellow'>static int sl_registerResource(const QByteArray& rccData, const QString& resourceRoot = QString());</font>
 功能：注册内存中的rcc数据；
-参数：rccData为rcc数据；
-返回：int类型。
+参数：rccData为rcc数据；resourceRoot同上；
+返回：int类型，0为已经注册过，1为注册成功，-1为出错。
 
 命令：<font color='yellow'>static int sl_unregisterResource(const QString& rccFilename, const QString& resourceRoot = QString(), bool force = false);</font>
 功能：卸载rcc资源文件；
-参数：rccFilename为rcc文件；resourceRoot同上；force为???（需人工补充）；
-返回：int类型。
+参数：rccFilename为rcc文件路径；resourceRoot同上；force为true表示强制卸载和删除注册记录（无论卸载是否成功），为false表示卸载成功才删除注册记录；
+返回：int类型，0为注册记录不存在，1为卸载成功且删除注册记录，2为卸载失败且强制删除注册记录，3为记录不存在但卸载成功，-2为记录不存在且卸载失败，-1为记录存在但卸载失败。
 
 命令：<font color='yellow'>static int sl_unregisterResource(const QByteArray& rccData, const QString& resourceRoot = QString(), bool force = false);</font>
 功能：卸载内存中的rcc数据；
 参数：同上；
-返回：int类型。
+返回：int类型，同上。
 
-命令：<font color='yellow'>static QVariantMap sl_rcc(const QVariantMap& config);</font>（仅Qt5）
-功能：运行rcc命令（同Qt的rcc）；
-参数：config为配置；
-返回：QVariantMap类型，{code, msg}，code为0成功，<0出错。
-
-（十六）Qt插件
+（十五）Qt插件
 命令：<font color='yellow'>static QVariantMap sl_getPlugins(int type = 0);</font>
 功能：获取所有Qt插件对象；
-参数：type为???（需人工补充）；
+参数：type为0表示返回的键值对的Key为插件IID，为1表示返回的Key为插件路径；
 返回：QVariantMap类型。
 
 命令：<font color='yellow'>static QObject* sl_loadPlugin(const QString& pluginPath = QString(), bool initialize = true);</font>
-功能：加载路径pluginPath的插件；重复的不会重新加载，直接返回；
-参数：pluginPath为插件路径；initialize为是否调用插件的initialize；
+功能：加载路径pluginPath的插件；已经加载的不会重新加载，直接返回；
+参数：pluginPath为插件路径；initialize为是否调用插件的_initialize初始化函数（一般用户使用保持为true即可）；
 返回：QObject*类型，插件对象。
 
 命令：<font color='yellow'>static QVariant sl_unloadPlugin(const QString& pluginPath = QString(), bool deinitialize = true);</font>
 功能：卸载路径pluginPath的插件；
-参数：pluginPath为插件路径；deinitialize为是否调用插件的deinitialize；
-返回：QVariant类型，???（需人工补充）。
+参数：pluginPath为插件路径；deinitialize为是否调用插件的_deinitialize清理函数（一般用户使用保持为true即可）；
+返回：QVariant类型，_deinitialize的返回值，-1表示路径为空，-2表示没有这个插件，-3表示卸载失败。
 
-命令：<font color='yellow'>static QObjectList sl_loadPlugins(const QString& pluginsPath, int initializeType = 1);</font>
-功能：自动加载pluginsPath路径下的所有插件（win下会将文件夹加入PATH；插件后缀名为特定名称）；
-参数：pluginsPath为路径；initializeType为0不调用initialize、1加载完所有的插件再调用、2加载完毕立刻调用；
-返回：QObjectList类型，插件对象列表。
+命令：<font color='yellow'>static QObjectList sl_loadPlugins(const QStringList& PluginPathList, int initializeType = 3);</font>
+功能：加载PluginPathList路径列表中的所有路径下的所有插件（win下会将文件夹加入PATH；插件后缀名为特定名称）；
+参数：PluginPathList为路径列表；initializeType为0表示不调用_initialize，为1表示每个插件加载完后立刻调用该插件的_initialize，为2表示加载完每个文件夹下所有的插件再统一调用_initialize，为3表示加载完所有的插件再统一调用_initialize；
+返回：QObjectList类型，所有刚注册插件对象列表。
+
+命令：<font color='yellow'>static QObjectList sl_loadDirPlugins(const QString& pluginDirPath = "", int initializeType = 3);</font>
+功能：加载路径下的所有文件夹包含的所有插件（二层文件夹）；
+参数：pluginDirPath为插件目录；initializeType为0表示不调用_initialize，为1表示每个插件加载完后立刻调用该插件的_initialize，为2表示加载完每个文件夹下所有的插件再统一调用_initialize，为3表示加载完所有的插件再统一调用_initialize；
+返回：QObjectList类型，所有刚注册插件对象列表。
 
 命令：<font color='yellow'>static int sl_unloadAllPlugins(int deinitializeType = 1);</font>
 功能：卸载所有的插件；
-参数：deinitializeType为0不调用deinitialize、1先调用完再卸载所有的插件、2每个插件调用完后立刻卸载；
-返回：int类型，???（需人工补充）。
+参数：deinitializeType为0表示不调用_deinitialize，为1表示每个插件调用完_deinitialize后立刻卸载，为2表示先调用完所有的插件的_deinitialize再统一卸载；
+返回：int类型，插件总个数。
 
-命令：<font color='yellow'>static QObjectList sl_loadDirPlugins(const QString& pluginDirPath = '', int initializeType = 1);</font>
-功能：载入路径下的所有文件夹包含的所有插件（二层文件夹）；
-参数：pluginDirPath为插件目录；initializeType同上（3表示每个文件夹加载完所有的插件再调用）；
-返回：QObjectList类型。
-
-命令：<font color='yellow'>static void sl_checkLibrary(const QString& libPath);</font>
-功能：检查动态库；
-参数：libPath为库路径；
-返回：无。
-
-（十七）动态库
+（十六）动态库
 命令：<font color='yellow'>static QObject* sl_loadLibrary(const QString& libName, QObject* parent = FrameManager::instance());</font>
-功能：加载动态库（QLibrary包装类）；
-参数：libName为库名/路径；parent为父对象；
-返回：QObject*类型（L_LibraryWrapper）；失败为nullptr；
-注意：加载后可通过 sl_runQtFunction / sl_runFunction 调用库内函数。
+功能：加载动态链接库（QLibrary包装类）；
+参数：libName为库的路径和名称；parent为父对象；
+返回：QObject*类型（L_LibraryWrapper对象）；失败为nullptr；
+注意：加载后可通过 sl_runQtFunction / sl_runFunction 调用库内函数，详细见L_LibraryWrapper介绍。
 
-（十八）Javascript扩展
-命令：<font color='yellow'>static QVariant sl_expression(const QString& code, QObject* obj = nullptr, const QString& fileName = 'sl_expression', int line = 1, int column = 0);</font>
-功能：运行表达式code，obj为某个QML组件（表达式中可以访问它的属性、方法和信号上下文）；
-参数：code为表达式；obj为QML组件；fileName、line、column为错误定位信息；
+命令：<font color='yellow'>static bool sl_checkLibrary(const QString& libPath);</font>
+功能：检查动态库是否可载入，如果有错误会打印；
+参数：libPath为库路径；
+返回：bool类型，是否可载入。
+
+（十七）Javascript扩展
+命令：<font color='yellow'>static QVariant sl_expression(const QString& code, QObject* obj = nullptr, const QString& fileName = "sl_expression", int line = 1, int column = 0);</font>
+功能：运行表达式并返回结果；
+参数：code为Javascript表达式；obj为QML组件（表达式中可以访问它的属性、方法和信号上下文）；fileName、line、column为错误定位信息；
 返回：QVariant类型，运行结果。
 
-命令：<font color='yellow'>static QJSValue sl_evaluate(const QString& program, const QString& fileName = 'sl_evaluate', int lineNumber = 1, QJSEngine* pJSEngine = nullptr);</font>
-功能：运行一个字符串（同eval），返回运行结果；产生异常时fileName是错误文件，lineNumber是偏移行；
-参数：program为代码；fileName为文件名；lineNumber为行号；pJSEngine为引擎；
-返回：QJSValue类型；
-注意：执行后的全局函数和数据都是全局的；可以执行多次；可提供文件名和偏移行号提示错误位置，但错误不能在Debug窗口中点击。
+命令：<font color='yellow'>static QJSValue sl_evaluate(const QString& program, const QString& fileName = "sl_evaluate", int lineNumber = 1, QJSEngine* pJSEngine = nullptr);</font>
+功能：运行JS代码（同eval）并返回结果；产生异常时fileName是错误文件，lineNumber是偏移行（1开始）；
+参数：program为JS代码；fileName为文件名；lineNumber为行号；pJSEngine为JS引擎（缺省为QMLEngine）；
+返回：QJSValue类型，运行结果；
+注意：类似eval，执行后的全局函数和数据都是全局的；也可以返回一个值；可以执行多次；可提供文件名和偏移行号提示错误位置，但错误不能在Debug窗口中点击。
 
 命令：<font color='yellow'>static QJSValue sl_evaluateFile(const QString& fileName, int lineNumber = 1, QJSEngine* pJSEngine = nullptr);</font>
 功能：运行JS文件，其他同sl_evaluate；
-参数：fileName为JS文件；lineNumber为偏移行；pJSEngine为引擎；
-返回：QJSValue类型。
+参数：fileName为JS文件路径；其他同sl_evaluate；
+返回：QJSValue类型，运行结果。
 
 命令：<font color='yellow'>static QJSValue sl_call(QJSValue func, const QJSValue& args = QJSValue(), QJSEngine* pJSEngine = nullptr);</font>
 功能：执行一个JS函数 func(…args)；
-参数：func为函数；args为参数；pJSEngine为引擎；
+参数：func为函数；args为参数；pJSEngine为引擎（缺省为QMLEngine）；
 返回：QJSValue类型，函数返回值。
 
 命令：<font color='yellow'>static QJSValue sl_importModule(const QString& fileName, QJSEngine* pJSEngine = nullptr);</font>
-功能：导入一个JS模块（可以使用import和export命令）；
-参数：fileName为模块文件；pJSEngine为引擎；
+功能：导入一个JS模块；
+参数：fileName为模块文件路径；pJSEngine为引擎（缺省为QMLEngine）；
 返回：QJSValue类型；
-注意：有引用错误会停止执行；返回QVariantMap对象存所有导出数据，但toString()总是Type error；只加载1次；模块是单例，直到引擎销毁；多次导入同一文件只加载一次（内部用canonicalFilePath规范化）。
+注意：
+    1、可以用import和export；
+    2、如果有 引用 错误，会停止执行；但也不会影响所有的export的数据，也不会返回错误；
+      Qt中 result.toString() 会提示正确错误，但qml中还是 TypeError: Type error。
+    3、返回 QVariantMap 对象，存了所有导出的数据，但toString()总是 Type error；
+    4、只加载1次；
+    5、Qt返回的对象可以提出正确的错误地方，并可以点击，qml中不行；
+    Qt：后续导入同一模块将返回之前导入的实例。模块是单例，会一直存在，直到引擎被销毁。指定的 fileName 将使用 QFileInfo::canonicalFilePath() 在内部进行规范化。这意味着使用不同的相对路径多次导入磁盘上的同一文件将仅加载一次文件。
 
 命令：<font color='yellow'>static QJSValue sl_globalObject(QJSEngine* pJSEngine = nullptr);</font>
 功能：返回与脚本引擎关联的全局对象（全局属性可从任何脚本代码访问）；
-参数：pJSEngine为引擎（null用主QML引擎）；
+参数：pJSEngine为引擎（缺省为QMLEngine）；
 返回：QJSValue类型；
-示例：FrameManager.sl_globalObject().game = game;
+示例：$Frame.sl_globalObject().game = game;
 
 命令：<font color='yellow'>static QJSValue sl_throwJSException(const QJSValue& e, QJSEngine* pJSEngine = nullptr);</font>
 功能：抛出一个JS异常；
-参数：e为异常对象；pJSEngine为引擎；
+参数：e为异常对象；pJSEngine为引擎（缺省为QMLEngine）；
 返回：QJSValue类型。
 
 命令：<font color='yellow'>static QJSValue sl_throwJSException(const QString& error = QString(), QJSEngine* pJSEngine = nullptr);</font>
-功能：抛出一个JS异常（字符串错误）；
-参数：error为错误字符串；
+功能：抛出一个JS异常（字符串错误，错误类型为QJSValue::GenericError）；
+参数：error为错误字符串；pJSEngine为引擎（缺省为QMLEngine）；
 返回：QJSValue类型。
 
 命令：<font color='yellow'>static void sl_showJSException(const QJSValue& e);</font>
-功能：显示一个JS异常；
+功能：打印显示一个JS异常；
 参数：e为异常对象；
 返回：无。
 
 命令：<font color='yellow'>static void sl_showQMLException(QQmlError e);</font>
-功能：显示一个QML异常；
+功能：打印显示一个QML异常；
 参数：e为QML错误对象；
 返回：无。
 
 命令：<font color='yellow'>static void sl_collectGarbage(QJSEngine* pJSEngine = nullptr);</font>
-功能：强制JS垃圾回收；
-参数：pJSEngine为引擎；
+功能：封装pJSEngine->collectGarbage()，强制JS垃圾回收；
+参数：pJSEngine为引擎（缺省为QMLEngine）；
 返回：无。
 
 命令：<font color='yellow'>static void sl_installExtensions(int extensions, const QJSValue& object = QJSValue(), QJSEngine* pJSEngine = nullptr);</font>
-功能：安装JS引擎扩展（如翻译、console等）；
-参数：extensions为扩展标志（QJSEngine::Extensions）；object为???；pJSEngine为引擎；
+功能：封装pJSEngine->installExtensions()，安装JS引擎扩展（如TranslationExtension、ConsoleExtension、GarbageCollectionExtension或AllExtensions等）；
+参数：extensions为扩展标志（QJSEngine::Extensions）；object为???；pJSEngine为引擎（缺省为QMLEngine）；
 返回：无。
 
 命令：<font color='yellow'>static void sl_setInterrupted(bool interrupted, QJSEngine* pJSEngine = nullptr);</font>
-功能：设置中断JS执行（可打断死循环脚本）；
-参数：interrupted为是否中断；
+功能：封装pJSEngine->setInterrupted()，设置中断JS执行（可打断死循环脚本）；
+参数：interrupted为是否中断；pJSEngine为引擎（缺省为QMLEngine）；
 返回：无。
 
 命令：<font color='yellow'>static bool sl_isInterrupted(QJSEngine* pJSEngine = nullptr);</font>
-功能：检测JS执行是否被中断；
+功能：封装pJSEngine->isInterrupted()，检测JS执行是否被中断；
 参数：同上；
 返回：bool类型。
 
 命令：<font color='yellow'>static QString sl_uiLanguage(QJSEngine* pJSEngine = nullptr);</font>
-功能：获取界面语言（用于翻译）；
+功能：封装pJSEngine->uiLanguage()，获取界面语言（用于翻译）；
 参数：同上；
 返回：QString类型。
 
 命令：<font color='yellow'>static void sl_setUiLanguage(const QString& language, QJSEngine* pJSEngine = nullptr);</font>
-功能：设置界面语言；
-参数：language为语言；pJSEngine为引擎；
+功能：封装pJSEngine->setUiLanguage()，设置界面语言；
+参数：language为语言；pJSEngine为引擎（缺省为QMLEngine）；
 返回：无。
 
 命令：<font color='yellow'>static QVariant sl_toVariant1(const QJSValue& jsValue);</font>
@@ -1251,7 +1280,7 @@
 参数：obj为QVariant（QObject*）；
 返回：qint64类型，地址。
 
-（十九）QML引擎（QQmlApplicationEngine）管理
+（十八九）QML引擎（QQmlApplicationEngine）管理
 命令：<font color='yellow'>void sl_clearComponentCache();</font>
 功能：清空QML组件缓存（clear有效，trim貌似无效）；调用后现有对象不变，新建的对象才重新读取；
 参数：无；
@@ -1699,7 +1728,7 @@
 参数：text为文本；mode为剪贴板模式（Clipboard/Selection/FindBuffer）；
 返回：无。
 
-命令：<font color='yellow'>static QString sl_getClipboardText(QString subtype = 'plain', int mode = QClipboard::Clipboard);</font>
+命令：<font color='yellow'>static QString sl_getClipboardText(QString subtype = "plain", int mode = QClipboard::Clipboard);</font>
 功能：获取剪切板文字；
 参数：subtype为类型（如'plain'、'html'）；mode为模式；
 返回：QString类型。

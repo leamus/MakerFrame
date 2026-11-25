@@ -88,8 +88,8 @@ sysInfo	SysInfo*	只读（CONSTANT）	无	返回 SysInfo 单例
 compileType	QString	只读（CONSTANT）	无	编译类型（Debug/Release等）？？？
 libType	int	只读（CONSTANT）	无	库类型（B/L/S静态或动态）？？？
 dynamicLibrarySuffixName	QString	只读（CONSTANT）	无	动态库后缀名（dll / so 等）
-separator	QChar	只读（CONSTANT）	无	路径分隔符（win为’\‘，unix为’/'）
-listSeparator	QChar	只读（CONSTANT）	无	路径列表分隔符（win为’;‘，unix为’:'）
+separator	QChar	只读（CONSTANT）	无	路径分隔符（win为"\"，unix为"/"）
+listSeparator	QChar	只读（CONSTANT）	无	路径列表分隔符（win为";"，unix为":"）
 readOnlyPath	QString	只读（CONSTANT）	无	只读路径（资源目录）
 readWritePath	QString	只读（CONSTANT）	无	可读写路径
 resourcePath	QString	只读（CONSTANT）	无	资源路径
@@ -107,13 +107,13 @@ logPath	QString	读写	logPathChanged	日志目录（绝对路径）
 3. 通用槽函数（COMMON_PLATFORM_SLOTS，全平台通用）
 命令：<font color='yellow'>static QChar sl_separator(bool forceUnix=false);</font>
 功能：获取路径分隔符；
-参数：forceUnix为true时强制返回Unix风格分隔符’/'，否则按当前平台返回；
+参数：forceUnix为true时强制返回Unix风格分隔符"/"，否则按当前平台返回；
 返回：分隔符字符。
 
 命令：<font color='yellow'>static QChar sl_listSeparator();</font>
 功能：获取路径列表分隔符；
 参数：无；
-返回：分隔符字符（win为’;‘，unix为’:'）。
+返回：分隔符字符（win为";"，unix为":"）。
 
 命令：<font color='yellow'>static QString sl_readOnlyPath(const QString& path="");</font>
 功能：获取只读路径（资源目录）；
