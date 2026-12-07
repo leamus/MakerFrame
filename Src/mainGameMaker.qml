@@ -740,6 +740,9 @@ Item {
                             _private.updateLog();
                         }
                     }
+
+                    MenuSeparator { }
+
                     MenuItem {
                         text: '建议意见'
                         height: _private.config.nMenuItemHeight
@@ -748,6 +751,9 @@ Item {
                             _private.suggest();
                         }
                     }
+
+                    MenuSeparator { }
+
                     MenuItem {
                         text: '编译时间'
                         height: _private.config.nMenuItemHeight

@@ -3,21 +3,23 @@
 说明：Platform全局单例对象是提供跨平台方面的功能，不同平台有不同的功能和表现；QML中使用$Platform来获取使用，Qt插件中使用 qApp->property("$Platform").value<QObject*>() 来获取使用。
 
 一、SysInfo 类（封装 QSysInfo，全平台通用）
+
 1. 属性（Q_PROPERTY）
-属性	类型	说明
-sizes	int	字长（WordSize），32位平台返回32，64位平台返回64
-buildCpuArchitecture	QString	编译时的CPU架构
-currentCpuArchitecture	QString	运行时的CPU架构（安卓下返回 arm64-v8a、armeabi-v7a 等相关字符串）
-buildAbi	QString	编译时的ABI架构
-kernelType	QString	内核类型（如 winnt、linux、darwin）
-kernelVersion	QString	内核版本号
-productType	QString	产品类型（如 windows、android、macos）
-productVersion	QString	产品版本号
-prettyProductName	QString	产品美观名称
-machineHostName	QString	主机名
-machineUniqueId	QByteArray	机器唯一ID
-bootUniqueId	QByteArray	本次启动的唯一ID
-2. 槽函数（全部为 static，全平台通用）
+属性，类型，说明：
+sizes，int，字长（WordSize，32位平台返回32，64位平台返回64）；
+buildCpuArchitecture，QString，编译时的CPU架构；
+currentCpuArchitecture，QString，运行时的CPU架构（安卓下返回 arm64-v8a、armeabi-v7a 等相关字符串）；
+buildAbi，QString，编译时的ABI架构；
+kernelType，QString，内核类型（如 winnt、linux、darwin）；
+kernelVersion，QString，内核版本号；
+productType，QString，产品类型（如 windows、android、macos）；
+productVersion，QString，产品版本号；
+prettyProductName，QString，产品美观名称；
+machineHostName，QString，主机名；
+machineUniqueId，QByteArray，机器唯一ID；
+bootUniqueId，QByteArray，本次启动的唯一ID；
+
+2. 槽函数（全部为 static，全平台通用，其实对应了上面每个属性）
 命令：<font color='yellow'>static int sl_sizes();</font>
 功能：获取系统字长；
 参数：无；
@@ -82,20 +84,20 @@ bootUniqueId	QByteArray	本次启动的唯一ID
 注意：部分平台可能返回空。
 
 二、_Platform 类
-1. 通用属性（COMMON_PLATFORM_PROPERTIES，全平台通用）
-属性	类型	读写	通知信号	说明
-sysInfo	SysInfo*	只读（CONSTANT）	无	返回 SysInfo 单例
-compileType	QString	只读（CONSTANT）	无	编译类型（Debug/Release等）？？？
-libType	int	只读（CONSTANT）	无	库类型（B/L/S静态或动态）？？？
-dynamicLibrarySuffixName	QString	只读（CONSTANT）	无	动态库后缀名（dll / so 等）
-separator	QChar	只读（CONSTANT）	无	路径分隔符（win为"\"，unix为"/"）
-listSeparator	QChar	只读（CONSTANT）	无	路径列表分隔符（win为";"，unix为":"）
-readOnlyPath	QString	只读（CONSTANT）	无	只读路径（资源目录）
-readWritePath	QString	只读（CONSTANT）	无	可读写路径
-resourcePath	QString	只读（CONSTANT）	无	资源路径
-externalDataPath	QString	读写	externalDataPathChanged	外部数据目录（绝对路径）
-logPath	QString	读写	logPathChanged	日志目录（绝对路径）
-2. 通用信号（COMMON_PLATFORM_SIGNALS，全平台通用）
+1. 通用属性（全平台通用）
+属性，类型，读写，通知信号，说明：
+sysInfo，SysInfo*，只读（CONSTANT），无，返回 SysInfo 单例（详细见上述SysInfo类的属性）；
+compileType，QString，只读（CONSTANT），无，编译类型（debug/release）；
+libType，int，只读（CONSTANT），无，库类型（鹰歌框架核心为可执行程序0、动态链接1还是静态链接2，如果用Updater则一般作为动态链接库来载入运行）；
+dynamicLibrarySuffixName，QString，只读（CONSTANT），无，平台对应的动态库后缀名（dll/so）；
+separator，QChar，只读（CONSTANT），无，路径分隔符（win为"\"，unix为"/"）；
+listSeparator，QChar，只读（CONSTANT），无，路径列表分隔符（win为";"，unix为":"）；
+readOnlyPath，QString，只读（CONSTANT），无，只读路径（一般存放只读资源，安卓是assets:/，鸿蒙是rawfile:/，苹果是QCoreApplication::applicationDirPath()，其他都是./；
+readWritePath，QString，只读（CONSTANT），无，可读写路径（一般存放数据，鸿蒙是/data/storage/el2/base/files，苹果是QCoreApplication::applicationDirPath()，其他都是./；
+resourcePath，QString，只读（CONSTANT），无，Qt资源路径（都是:/）；
+externalDataPath，QString，读写，externalDataPathChanged，外部数据目录（绝对路径，默认安卓是/storage/emulated/0/Leamus/MakerFrame或/data/data/包名/files，鸿蒙、IOS是QStandardPaths::writableLocation(QStandardPaths::DataLocation)，其他都是QDir::currentPath()）；
+logPath，QString，读写，logPathChanged，日志目录（绝对路径）；
+2. 通用信号（COMMON_PLATFORM_SIGNALS，全平台通用）；
 命令：<font color='yellow'>void externalDataPathChanged(const QString& newData);</font>
 功能：外部数据目录路径改变时发出；
 参数：newData为新的路径字符串。
@@ -556,10 +558,10 @@ var service = Platform.sl_configService();  //获取配置
 注意：需要设备已root。
 
 5.3 Android专有属性（额外）
-属性	类型	说明
-Tap	QObject*	TapSDK相关单例（只读，CONSTANT）？？？
-CSJ	QObject*	穿山甲(CSJ)广告SDK相关单例（只读，CONSTANT）？？？
-Alipay	QObject*	支付宝SDK相关单例（只读，CONSTANT）？？？
+属性，类型，说明
+Tap，QObject*，TapSDK相关单例（只读，CONSTANT）？？？
+CSJ，QObject*，穿山甲(CSJ)广告SDK相关单例（只读，CONSTANT）？？？
+Alipay，QObject*，支付宝SDK相关单例（只读，CONSTANT）？？？
 6. OpenHarmony（Q_OS_OPENHARMONY）专有
 6.1 信号
 命令：<font color='yellow'>void sg_backHandle(const QString& info, QPrivateSignal);</font>
